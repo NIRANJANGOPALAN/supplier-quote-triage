@@ -1,0 +1,16 @@
+supplier,quote_date,item,quoted,description,qty,raw_rate,rate_basis,gst,stated_amount,make,designation,nlgi,lithium_complex,validity_days,delivery_days,freight,freight_pct,payment,price_firm,source_note
+Apex Industrial Supplies,2026-11-12,1,yes,Hydraulic hose assy 1 in x 2 m,120,3850,per_each,exclusive,462000,,,,,45,18,included,,net_30_from_receipt,yes,Email table. 120 x 3850 = 462000.
+Apex Industrial Supplies,2026-11-12,2,yes,SKF 22320 EK,40,14200,per_each,exclusive,568000,SKF,22320 EK,,,45,18,included,,net_30_from_receipt,yes,"Approved make SKF, designation 22320 EK. 40 x 14200 = 568000."
+Apex Industrial Supplies,2026-11-12,3,yes,Lithium complex EP2 grease 18 kg,60,9800,per_each,exclusive,588000,,,2,yes,45,18,included,,net_30_from_receipt,yes,"Lithium complex EP2, 18 kg. 60 x 9800 = 588000."
+Bharat Bearings and Hose Co.,2026-11-12,1,yes,Hose assembly 1 inch,120,1950,per_metre,exclusive,,,,,,7,15,estimated,3,net_30,no,"Quoted Rs 1950 per metre for a 2 metre assembly. Ex-works, freight extra at actuals about 3%."
+Bharat Bearings and Hose Co.,2026-11-12,2,yes,FAG 22320 EK,40,138000,per_10,exclusive,,FAG,22320 EK,,,7,15,estimated,3,net_30,no,Quoted Rs 138000 per 10 pcs. FAG 22320 EK.
+Bharat Bearings and Hose Co.,2026-11-12,3,yes,Grease lithium EP 2 18kg pail,60,9400,per_each,exclusive,,,,2,unstated,7,15,estimated,3,net_30,no,Wording is lithium EP 2. The word complex is absent.
+Kalinga Traders,2026-11-13,1,yes,Hydraulic hose assembly 1 in x 2 m,120,3700,per_each,exclusive,,,,,,30,20,included,,net_30,yes,"Spreadsheet rate 3700, basis excl. GST. FOR destination."
+Kalinga Traders,2026-11-13,2,yes,SKF 22320 EK,40,14750,per_each,inclusive,,SKF,22320 EK,,,30,20,included,,net_30,yes,Rate 14750 includes GST. GST 18% extra only where not included.
+Kalinga Traders,2026-11-13,3,no,Grease,60,,,,,,,,,30,20,included,,net_30,yes,Item 3 we do not deal in. Rate left blank.
+Sunrise Engineering,2026-11-11,1,yes,Hydraulic hose assy 1in x 2m,120,3990,per_each,exclusive,478800,,,,,30,35,included,,net_30,yes,"Scan shows rate 3,99O. Entered as 3990 because 120 x 3990 = 478800. Printed total 1561800 does not match the line sum 1615800."
+Sunrise Engineering,2026-11-11,2,yes,Bearing 22320 EK (NSK),40,13950,per_each,exclusive,558000,NSK,22320 EK,,,30,35,included,,net_30,yes,NSK 22320 EK. 40 x 13950 = 558000.
+Sunrise Engineering,2026-11-11,3,yes,Grease Li complex EP2 18kg,60,9650,per_each,exclusive,579000,,,2,yes,30,35,included,,net_30,yes,"Li complex EP2, 18 kg. 60 x 9650 = 579000. Delivery on the quote is 5 weeks."
+Meridian Supply Co.,2026-11-14,1,yes,Hydraulic hose assembly 1 in x 2 m,120,3600,per_each,exclusive,,,,,,60,14,included,,advance_100,no,Email price 3600 each. Attached terms require 100% advance and allow price revision on the PO date.
+Meridian Supply Co.,2026-11-14,2,yes,Bearing 22320 equivalent,40,9900,per_each,exclusive,,TQ,22320 CC/W33,,,60,14,included,,advance_100,no,"Email says 22320 equivalent at 9900. Terms say TQ make, 22320 CC/W33."
+Meridian Supply Co.,2026-11-14,3,yes,Lithium EP grease 18 kg pail,60,8700,per_each,exclusive,,,,3,unstated,60,14,included,,advance_100,no,Email says lithium EP grease at 8700. Terms say NLGI 3 unless the PO states otherwise.

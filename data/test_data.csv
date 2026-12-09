@@ -1,0 +1,13 @@
+supplier,quote_date,item,quoted,description,qty,raw_rate,rate_basis,gst,stated_amount,make,designation,nlgi,lithium_complex,validity_days,delivery_days,freight,freight_pct,payment,price_firm,source_note
+Deccan Spares,2026-11-18,1,yes,Hydraulic hose assy 1 in x 2 m,120,4100,per_each,exclusive,492000,,,,,40,16,included,,net_30_from_receipt,yes,"Email table. 120 x 4100 = 492000. Freight included, delivered to mine stores."
+Deccan Spares,2026-11-18,2,yes,SKF 22320 EK,40,15100,per_each,exclusive,604000,SKF,22320 EK,,,40,16,included,,net_30_from_receipt,yes,"Approved make SKF, designation 22320 EK. 40 x 15100 = 604000."
+Deccan Spares,2026-11-18,3,yes,Lithium complex EP2 grease 18 kg,60,10200,per_each,exclusive,612000,,,2,yes,40,16,included,,net_30_from_receipt,yes,"Lithium complex EP2, NLGI 2, 18 kg. 60 x 10200 = 612000."
+Eastern Mill Stores,2026-11-18,1,yes,Hose assembly 1 inch,120,2100,per_metre,exclusive,,,,,,10,12,estimated,4,net_30,no,"Quoted Rs 2100 per metre for a 2 metre assembly. Ex-works, freight extra at actuals about 4%."
+Eastern Mill Stores,2026-11-18,2,yes,FAG 22320 EK,40,155000,per_10,exclusive,,FAG,22320 EK,,,10,12,estimated,4,net_30,no,Quoted Rs 155000 per 10 pcs. FAG 22320 EK.
+Eastern Mill Stores,2026-11-18,3,yes,Grease lithium EP 2 18kg pail,60,9100,per_each,exclusive,,,,2,unstated,10,12,estimated,4,net_30,no,Wording is lithium EP 2. The word complex is absent.
+Coastal Bearings,2026-11-19,1,yes,Hydraulic hose assembly 1 in x 2 m,120,3950,per_each,exclusive,474000,,,,,35,19,included,,net_30,yes,"Spreadsheet rate 3950, basis excl. GST. FOR destination. 120 x 3950 = 474000."
+Coastal Bearings,2026-11-19,2,yes,NSK 22320 EK,40,16520,per_each,inclusive,,NSK,22320 EK,,,35,19,included,,net_30,yes,Rate 16520 includes GST. NSK 22320 EK.
+Coastal Bearings,2026-11-19,3,no,Grease,60,,,,,,,,,35,19,included,,net_30,yes,Item 3 we do not deal in. Rate left blank.
+Hillside Supply,2026-11-20,1,yes,Hydraulic hose assembly 1 in x 2 m,120,3400,per_each,exclusive,400000,,,,,45,28,included,,advance_100,no,Email price 3400 each. Stated amount 400000 does not match 120 x 3400. Attached terms require 100% advance and allow price revision on the PO date.
+Hillside Supply,2026-11-20,2,yes,Bearing 22320 equivalent,40,8800,per_each,exclusive,,ZN,22320 CC/W33,,,45,28,included,,advance_100,no,"Email says 22320 equivalent at 8800. Terms say ZN make, 22320 CC/W33."
+Hillside Supply,2026-11-20,3,yes,Lithium EP grease 18 kg pail,60,7600,per_each,exclusive,,,,3,unstated,45,28,included,,advance_100,no,Email says lithium EP grease at 7600. Terms say NLGI 3 unless the PO states otherwise.

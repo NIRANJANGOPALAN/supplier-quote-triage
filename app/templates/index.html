@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supplier quote comparison</title>
+  <link rel="stylesheet" href="/static/style.css?v=11">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">RFQ-HP-2026-114</p>
+      <h1>Supplier quote comparison</h1>
+    </div>
+    {% if label %}
+    <p class="source">{{ label }}</p>
+    {% endif %}
+  </header>
+
+  <section class="spec" aria-label="RFQ lines">
+    <ol>
+      <li>Hydraulic hose assembly, 1 inch bore, 2 metre, with end fittings · 120 nos</li>
+      <li>Spherical roller bearing 22320 EK, tapered bore. Approved makes: SKF, FAG, NSK, Timken · 40 nos</li>
+      <li>Lithium complex EP grease, NLGI 2, 18 kg pail · 60 pails</li>
+    </ol>
+  </section>
+
+  <section class="toolbar">
+    <div class="toolbar-row">
+      <form class="upload" action="/upload" method="post" enctype="multipart/form-data">
+        <input id="file" class="file-input" name="file" type="file" accept=".csv,text/csv" required>
+        <label class="file-picker" for="file">Choose CSV</label>
+        <span id="file-name" class="file-name">No file chosen</span>
+        <button type="submit">Upload</button>
+        <button type="button" class="secondary" id="clear-file" disabled>Clear</button>
+      </form>
+      {% if can_restore %}
+      <form class="actions" action="/restore" method="post">
+        <button class="secondary" type="submit">Restore the five replies</button>
+      </form>
+      {% endif %}
+    </div>
+    <div class="switch" role="group" aria-label="Quote results">
+      <button type="button" class="switch-btn is-on" id="tab-comparison" role="tab" aria-selected="true" aria-controls="panel-comparison">Normalised comparison</button>
+      <button type="button" class="switch-btn" id="tab-flags" role="tab" aria-selected="false" aria-controls="panel-flags">Flags to check</button>
+      <a class="switch-btn" href="/download">Download CSV</a>
+    </div>
+  </section>
+
+  {% if error %}
+  <p class="banner error" role="alert">{{ error }}</p>
+  {% endif %}
+  {% if notice %}
+  <p class="banner notice" role="status">{{ notice }}</p>
+  {% endif %}
+
+  {% if report.flags or report.lines %}
+  <section id="panel-comparison" role="tabpanel" aria-labelledby="tab-comparison">
+  {% if report.lines %}
+  <h2 id="comparison">Normalised comparison</h2>
+  <p class="lede">Ex-GST rupees per assembly, bearing, or pail. A per-metre hose rate is multiplied by 2 metres. A per-10 rate is divided by 10. A GST-inclusive rate is divided by 1.18. Comparable means the spec matches, freight is included, the price is firm, validity is at least 30 days, and delivery is within 21 days.</p>
+  <div class="filter-actions">
+    <button type="button" class="secondary" id="clear-columns">Clear filters</button>
+  </div>
+  <div class="table-wrap fit">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Item</th>
+          <th scope="col">Supplier</th>
+          <th scope="col">Ex-GST unit</th>
+          <th scope="col">Comparable</th>
+          <th scope="col">Lowest</th>
+          <th scope="col">Spec</th>
+          <th scope="col">Commercial</th>
+          <th scope="col">Raw rate</th>
+          <th scope="col">Basis</th>
+          <th scope="col">GST</th>
+          <th scope="col">Extended ex-GST</th>
+          <th scope="col">Est. delivered</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for line in report.lines %}
+        <tr class="{{ 'lowest' if line.lowest_row == 'yes' else '' }}">
+          <td>{{ line.item }}</td>
+          <td>{{ line.supplier }}</td>
+          <td class="num">{{ line.ex_gst_unit }}</td>
+          <td>{{ line.comparable }}</td>
+          <td>{{ line.lowest }}</td>
+          <td>{{ line.spec }}</td>
+          <td>{{ line.commercial }}</td>
+          <td class="num">{{ line.raw_rate }}</td>
+          <td>{{ line.basis }}</td>
+          <td>{{ line.gst }}</td>
+          <td class="num">{{ line.extended }}</td>
+          <td class="num">{{ line.est_delivered }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="empty line-filter-empty" hidden>No rows in this group.</p>
+  <div class="formula">
+    <p class="formula-title">How the columns are calculated</p>
+    <p><span>Per each, GST extra</span> Ex-GST unit = raw rate</p>
+    <p><span>Per metre</span> Ex-GST unit = raw rate × 2</p>
+    <p><span>Per 10</span> Ex-GST unit = raw rate ÷ 10</p>
+    <p><span>GST included</span> Ex-GST unit = that price ÷ 1.18</p>
+    <p><span>Extended ex-GST</span> Ex-GST unit × quantity</p>
+    <p><span>Est. delivered</span> Extended × (1 + freight % ÷ 100). Shown only when freight is estimated, and it is not a firm price.</p>
+  </div>
+  {% else %}
+  <p class="empty">No comparison for this file.</p>
+  {% endif %}
+  </section>
+
+  <section id="panel-flags" role="tabpanel" aria-labelledby="tab-flags" hidden>
+  {% if report.flags %}
+  <h2 id="flags">Flags to check</h2>
+  <p class="lede">{{ report.high_count }} high · {{ report.check_count }} to confirm · {{ report.clear_count }} clear. High means the line can mislead a buyer or misses an RFQ requirement. Clear means the line amounts match, or the whole quote meets the RFQ. When the reply itself contains the phrase, it is quoted under the flag.</p>
+  <div class="flag-filters" role="group" aria-label="Filter flags">
+    <button type="button" class="flag-filter is-on" data-severity="all" aria-pressed="true">All</button>
+    <button type="button" class="flag-filter" data-severity="high" aria-pressed="false">High {{ report.high_count }}</button>
+    <button type="button" class="flag-filter" data-severity="check" aria-pressed="false">Check {{ report.check_count }}</button>
+    <button type="button" class="flag-filter" data-severity="clear" aria-pressed="false">Clear {{ report.clear_count }}</button>
+    <button type="button" class="secondary" id="clear-flags">Clear filters</button>
+  </div>
+  <ul class="flags">
+    {% for flag in report.flags %}
+    <li class="{{ flag.severity }}">
+      <span class="tag">{{ flag.label }}</span>
+      <strong>{{ flag.supplier }}</strong>{% if flag.item %} · item {{ flag.item }}{% endif %}
+      — {{ flag.message }}
+      {% if flag.evidence %}<span class="evidence">Reply: {{ flag.evidence }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="empty flag-filter-empty" hidden>No flags in this group.</p>
+  {% else %}
+  <p class="empty">No flags for this file.</p>
+  {% endif %}
+  </section>
+  {% endif %}
+
+  {% if rows %}
+  <details class="columns raw-lines">
+    <summary>
+      Transcribed lines ·
+      {{ summary.line_count }} {{ 'line' if summary.line_count == 1 else 'lines' }}
+      · {{ summary.supplier_count }} {{ 'supplier' if summary.supplier_count == 1 else 'suppliers' }}
+      · {{ summary.quoted_count }} quoted
+    </summary>
+    <div class="table-wrap raw">
+      <table>
+        <thead>
+          <tr>
+            {% for column in columns %}
+            <th scope="col">{{ column.replace("_", " ") }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            {% for column in columns %}
+            <td class="{{ 'wrap' if column in ['description', 'source_note'] else '' }}">{{ row[column] }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  {% else %}
+  <p class="empty">Upload a CSV to see the quote lines.</p>
+  {% endif %}
+
+  <details class="columns">
+    <summary>Expected columns</summary>
+    <p>One row per supplier per item. A line that was not quoted stays in the file with <code>quoted</code> set to <code>no</code> and the rate left blank.</p>
+    <p class="column-list">{{ required_columns | join(", ") }}</p>
+  </details>
+  <script>
+    var fileInput = document.getElementById("file");
+    var fileName = document.getElementById("file-name");
+    var clearFile = document.getElementById("clear-file");
+    if (fileInput && fileName) {
+      fileInput.addEventListener("change", function () {
+        var chosen = fileInput.files && fileInput.files[0];
+        fileName.textContent = chosen ? chosen.name : "No file chosen";
+        if (clearFile) clearFile.disabled = !chosen;
+      });
+    }
+    if (clearFile && fileInput && fileName) {
+      clearFile.addEventListener("click", function () {
+        fileInput.value = "";
+        fileName.textContent = "No file chosen";
+        clearFile.disabled = true;
+      });
+    }
+    document.querySelectorAll(".switch-btn[role='tab']").forEach(function (button) {
+      button.addEventListener("click", function () {
+        document.querySelectorAll(".switch-btn[role='tab']").forEach(function (item) {
+          var on = item === button;
+          item.classList.toggle("is-on", on);
+          item.setAttribute("aria-selected", on ? "true" : "false");
+          document.getElementById(item.getAttribute("aria-controls")).hidden = !on;
+        });
+      });
+    });
+    document.querySelectorAll(".flag-filter").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var severity = button.getAttribute("data-severity");
+        document.querySelectorAll(".flag-filter").forEach(function (item) {
+          var on = item === button;
+          item.classList.toggle("is-on", on);
+          item.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        var shown = 0;
+        document.querySelectorAll(".flags li").forEach(function (row) {
+          var keep = severity === "all" || row.classList.contains(severity);
+          row.hidden = !keep;
+          if (keep) shown += 1;
+        });
+        var empty = document.querySelector(".flag-filter-empty");
+        if (empty) empty.hidden = shown !== 0;
+      });
+    });
+    var clearFlags = document.getElementById("clear-flags");
+    if (clearFlags) {
+      clearFlags.addEventListener("click", function () {
+        var allFlags = document.querySelector(".flag-filter[data-severity='all']");
+        if (allFlags) allFlags.click();
+      });
+    }
+    var comparison = document.querySelector("#panel-comparison table");
+    if (comparison && comparison.tBodies[0]) {
+      var comparisonRows = Array.prototype.slice.call(comparison.tBodies[0].rows);
+      Array.prototype.forEach.call(comparison.tHead.rows[0].cells, function (header, index) {
+        var seen = {};
+        var values = [];
+        comparisonRows.forEach(function (row) {
+          var text = (row.cells[index].textContent || "").replace(/\s+/g, " ").trim();
+          var key = text || "—";
+          if (!seen[key]) {
+            seen[key] = true;
+            values.push(key);
+          }
+        });
+        if (values.length < 2 || values.length >= comparisonRows.length) return;
+        values.sort(function (a, b) {
+          if (a === "—") return 1;
+          if (b === "—") return -1;
+          return a.localeCompare(b, undefined, { numeric: true });
+        });
+        var label = header.textContent.trim();
+        var select = document.createElement("select");
+        select.className = "col-filter";
+        select.setAttribute("aria-label", "Filter " + label);
+        var all = document.createElement("option");
+        all.value = "";
+        all.textContent = "All";
+        select.appendChild(all);
+        values.forEach(function (value) {
+          var option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          select.appendChild(option);
+        });
+        select.addEventListener("change", applyColumnFilters);
+        header.appendChild(select);
+      });
+      function applyColumnFilters() {
+        var active = [];
+        Array.prototype.forEach.call(comparison.tHead.rows[0].cells, function (cell, cellIndex) {
+          var chosen = cell.querySelector("select");
+          if (chosen && chosen.value) active.push({ index: cellIndex, value: chosen.value });
+        });
+        var shown = 0;
+        comparisonRows.forEach(function (row) {
+          var keep = active.every(function (choice) {
+            var text = (row.cells[choice.index].textContent || "").replace(/\s+/g, " ").trim();
+            return (text || "—") === choice.value;
+          });
+          row.hidden = !keep;
+          if (keep) shown += 1;
+        });
+        var none = document.querySelector(".line-filter-empty");
+        if (none) none.hidden = shown !== 0;
+      }
+      var clearColumns = document.getElementById("clear-columns");
+      if (clearColumns) {
+        clearColumns.addEventListener("click", function () {
+          comparison.querySelectorAll("select.col-filter").forEach(function (select) {
+            select.value = "";
+          });
+          applyColumnFilters();
+        });
+      }
+    }
+  </script>
+</body>
+</html>
